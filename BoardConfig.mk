@@ -115,11 +115,13 @@ TARGET_RECOVERY_PIXEL_FORMAT := "BGRA_8888"
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/root/system/etc/recovery.fstab
 
 # Crypto (FBE v2 + wrapped key)
+# qcom_decrypt (prepdecrypt.sh) は sleep 1 により /vendor マウント後にサービスを起動し、
+# LD_LIBRARY_PATH=/vendor/lib64 経由で /vendor を掴んでアンマウント不能にするため使わず、
+# init.recovery.qcom.rc で /system/lib64/vendor から直接起動する。
 TW_INCLUDE_CRYPTO := true
 TW_INCLUDE_CRYPTO_FBE := true
 TW_INCLUDE_FBE_METADATA_DECRYPT := true
 TW_USE_FSCRYPT_POLICY := 2
-BOARD_USES_QCOM_FBE_DECRYPTION := true
 BOARD_USES_METADATA_PARTITION := true
 
 # TWRP specific build flags
